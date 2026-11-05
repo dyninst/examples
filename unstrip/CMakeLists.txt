@@ -10,5 +10,5 @@ add_executable(
   fingerprint.C
   callback.C
 )
-target_compile_options(unstrip PRIVATE ${EXAMPLES_WARNING_FLAGS})
+target_compile_options(unstrip PRIVATE ${SUPPORTED_CXX_WARNING_FLAGS})
 target_link_libraries(unstrip PRIVATE Dyninst::dyninstAPI)

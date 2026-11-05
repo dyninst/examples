@@ -21,5 +21,5 @@ jobs:
 
       - name: Build
         run: |
-           cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst
+           cmake . -DDyninst_DIR=/dyninst/install/lib/cmake/Dyninst -DDYNINST_WARNINGS_AS_ERRORS=ON
            cmake --build .

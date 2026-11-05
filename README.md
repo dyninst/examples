@@ -10,6 +10,8 @@ To configure the build, you can use
 
 NOTE: The last three parts of the `Dyninst_DIR` path *must* be the `lib/cmake/Dyninst` directory under your Dyninst installation.
 
+The examples are compiled with Dyninst's warning flags. Add `-DDYNINST_WARNINGS_AS_ERRORS=ON` to make a warning an error, as CI does.
+
 To build only specific examples, you can specify their names like so
 
     cmake --build <build_dir> --target codeCoverage

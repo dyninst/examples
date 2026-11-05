@@ -9,7 +9,11 @@ find_package(
 )
 
 # cmake/common is a copy of Dyninst's, shared unchanged; see its README.md
-list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/common/gersemi")
+list(
+  APPEND CMAKE_MODULE_PATH
+  "${CMAKE_CURRENT_SOURCE_DIR}/cmake/common/gersemi"
+  "${CMAKE_CURRENT_SOURCE_DIR}/cmake/common/warnings"
+)
 
 # The cmake-check and cmake-reformat targets, with the pinned gersemi
 set(
@@ -18,9 +22,12 @@ set(
 )
 include(DyninstCMakeFormat)
 
-add_executable(InterestingProgram common/mutatees/InterestingProgram.cpp)
+# The warning flags the compiler accepts, in SUPPORTED_CXX_WARNING_FLAGS,
+# which each target adds
+include(DyninstWarnings)
 
-set(EXAMPLES_WARNING_FLAGS -Wall -Wextra -Wpedantic -Werror)
+add_executable(InterestingProgram common/mutatees/InterestingProgram.cpp)
+target_compile_options(InterestingProgram PRIVATE ${SUPPORTED_CXX_WARNING_FLAGS})
 
 add_subdirectory(CFGraph)
 add_subdirectory(codeCoverage)
