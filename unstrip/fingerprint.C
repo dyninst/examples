@@ -274,15 +274,10 @@ bool Fingerprint::parse(ParseAPI::Function* f, stack<ParseAPI::Function*>& calls
       sysNumIter = db.snDB.find(curEAX);
       string curEAXname;
       if(sysNumIter == db.snDB.end()) {
-        char* curTrapNum = (char*)malloc(sizeof(char) * 10);
-        assert(curTrapNum);
-        sprintf(curTrapNum, "%ld", curEAX);
-
+        /* "unknownTrap" and a long: at most 11 + 20 characters */
         char* cur = (char*)malloc(sizeof(char) * 32);
         assert(cur);
-        strcpy(cur, "");
-        strcpy(cur, "unknownTrap");
-        strcat(cur, curTrapNum);
+        snprintf(cur, 32, "unknownTrap%ld", curEAX);
         curTrap.push_back((void*)cur);
       } else {
         curEAXname = sysNumIter->second;
