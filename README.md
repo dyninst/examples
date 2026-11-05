@@ -34,3 +34,10 @@ at the version in `cmake/dependencies.versions` and with the settings in
 lists the files that are not formatted, and `--target cmake-reformat`
 formats them. The targets come from `cmake/common`, a copy of Dyninst's;
 [`cmake/common/README.md`](cmake/common/README.md) describes them.
+
+## cmake/common
+
+`cmake/common` is a copy of Dyninst's directory of shared CMake files,
+kept unchanged so that the same files work in every Dyninst repository.
+A change to it is made in Dyninst and copied here, and the Shared CMake
+files workflow checks that it still matches Dyninst's.
