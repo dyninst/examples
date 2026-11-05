@@ -58,7 +58,7 @@ class SemanticDescriptorElem {
 
         bool equals(SemanticDescriptorElem & e2, Database & db);
         
-        bool operator<(const SemanticDescriptorElem & e2) const {
+        bool operator<(const SemanticDescriptorElem & e2) const noexcept {
             if (elem.size() == 0) return true;
             if (e2.elem.size() == 0) return false;
 

@@ -243,9 +243,9 @@ SemanticDescriptorElem DescriptorDatabase::process(char* _trapVector) {
     while(val != NULL) {
       if(params[pos] == _i || params[pos] == _p || params[pos] == _o) {
         errno = 0;
-        long int curVal = strtol(val, NULL, 10);
+        long int intVal = strtol(val, NULL, 10);
         if(errno != 0) // cerr << "strtol error" << endl;
-          values.push_back((void*)curVal);
+          values.push_back((void*)intVal);
       } else if(params[pos] == _s) {
         char* newCurVal = (char*)malloc(sizeof(char) * (strlen(val) + 1));
         assert(newCurVal);

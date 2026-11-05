@@ -73,7 +73,7 @@ class trapLoc {
         InstructionAPI::Instruction instr() { return i; }
         ParseAPI::Block * block() { return b; }
 
-        bool operator<(const trapLoc & t2) const {
+        bool operator<(const trapLoc & t2) const noexcept {
             return a < t2.a;
         }
 };

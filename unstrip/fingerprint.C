@@ -321,7 +321,7 @@ bool Fingerprint::parse(ParseAPI::Function* f, stack<ParseAPI::Function*>& calls
 
     } else {
       /* Could not identify the system call, so not slicing for additional parameters */
-      curTrap.push_back((void*)"unknownTrap");
+      curTrap.push_back(const_cast<char*>("unknownTrap"));
     }
     sd.insert(curTrap);
   }
@@ -532,13 +532,13 @@ bool Fingerprint::retrieveValues(ParseAPI::Function* f, trapLoc& tloc, vector<Ab
     foundVal = foundValues[i - 1].second;
     if(params[i] == _s) {
       if(foundVal == -1) {
-        curTrap.push_back((void*)"unknown");
+        curTrap.push_back(const_cast<char*>("unknown"));
       } else {
         stringVal = (char*)(cs->getPtrToData(foundVal));
         if(stringVal != NULL) {
           curTrap.push_back((void*)stringVal);
         } else {
-          curTrap.push_back((void*)"unknown");
+          curTrap.push_back(const_cast<char*>("unknown"));
         }
       }
     } else if(params[i] == _p) {
