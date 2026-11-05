@@ -128,10 +128,8 @@ bool SyscallParamDatabase::build() {
 
     /* Parameters can have different types */
     char* paramString = strtok(NULL, delimComma);
-    int numParams = 0;
     char* curParam = strtok(paramString, delimSpace);
     while(curParam != NULL) {
-      numParams++;
       ParamType pType = getParamType(curParam);
       if(pType != _u)
         params.push_back(pType);
