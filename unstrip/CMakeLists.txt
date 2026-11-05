@@ -8,6 +8,7 @@ add_executable(
   semanticDescriptor.C
   database.C
   fingerprint.C
-  callback.C)
+  callback.C
+)
 target_compile_options(unstrip PRIVATE ${EXAMPLES_WARNING_FLAGS})
 target_link_libraries(unstrip PRIVATE Dyninst::dyninstAPI)

@@ -1,8 +1,12 @@
 cmake_minimum_required(VERSION 3.13.0)
 project(examples)
 
-find_package(Dyninst 13.0.0 REQUIRED COMPONENTS dyninstAPI dynC_API parseAPI
-                                                symtabAPI patchAPI)
+find_package(
+  Dyninst
+  13.0.0
+  REQUIRED
+  COMPONENTS dyninstAPI dynC_API parseAPI symtabAPI patchAPI
+)
 
 # cmake/common is a copy of Dyninst's, shared unchanged; see its README.md
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/common/gersemi")
