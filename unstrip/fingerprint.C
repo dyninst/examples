@@ -281,7 +281,9 @@ bool Fingerprint::parse(ParseAPI::Function* f, stack<ParseAPI::Function*>& calls
         curTrap.push_back((void*)cur);
       } else {
         curEAXname = sysNumIter->second;
-        curTrap.push_back((void*)curEAXname.c_str());
+        char* name = strdup(curEAXname.c_str());
+        assert(name);
+        curTrap.push_back((void*)name);
       }
 
       /* Based on the trap number, determine how many parameters to examine */
