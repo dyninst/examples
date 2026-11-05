@@ -23,3 +23,12 @@ Each example is built in its own subdirectory under the main build directory (if
 	$ export LD_LIBRARY_PATH=.:path/to/dyninst/lib:$LD_LIBRARY_PATH
 	$ ./code_coverage -p testcc testcc.inst
 	$ ./testcc.inst
+
+## Formatting the CMake files
+
+The CMake files are formatted with [gersemi](https://github.com/BlankSpruce/gersemi),
+at the version in `cmake/dependencies.versions` and with the settings in
+`.gersemirc`. After configuring, `cmake --build . --target cmake-check`
+lists the files that are not formatted, and `--target cmake-reformat`
+formats them. The targets come from `cmake/common`, a copy of Dyninst's;
+[`cmake/common/README.md`](cmake/common/README.md) describes them.

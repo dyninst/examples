@@ -4,6 +4,16 @@ project(examples)
 find_package(Dyninst 13.0.0 REQUIRED COMPONENTS dyninstAPI dynC_API parseAPI
                                                 symtabAPI patchAPI)
 
+# cmake/common is a copy of Dyninst's, shared unchanged; see its README.md
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/common/gersemi")
+
+# The cmake-check and cmake-reformat targets, with the pinned gersemi
+set(
+  DYNINST_GERSEMI_VERSIONS_FILE
+  "${CMAKE_CURRENT_SOURCE_DIR}/cmake/dependencies.versions"
+)
+include(DyninstCMakeFormat)
+
 add_executable(InterestingProgram common/mutatees/InterestingProgram.cpp)
 
 set(EXAMPLES_WARNING_FLAGS -Wall -Wextra -Wpedantic -Werror)
