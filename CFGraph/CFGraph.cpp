@@ -21,10 +21,8 @@ int main(int argc, char* argv[]) {
   }
 
   auto* sts = new dp::SymtabCodeSource(argv[1]);
+  // Create and parse the binary
   auto* co = new dp::CodeObject(sts);
-
-  // Parse the binary
-  co->parse();
 
   std::cout << "digraph G {" << '\n';
 

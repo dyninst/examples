@@ -184,7 +184,6 @@ int main(int argc, char** argv) {
   sts = new ParseAPI::SymtabCodeSource(symtab);
   cb = new InstrCallback(db.syscallTrampStore, fingerprint);
   co = new ParseAPI::CodeObject(sts, NULL, cb);
-  co->parse();
 
   /* Locate main */
   fingerprint->findMain(symtab, sts, defmod);
