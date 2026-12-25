@@ -1,7 +1,6 @@
 project(instrumentMemoryAccess LANGUAGES CXX)
 
-add_executable(instrumenting_memory_access instrumenting_memory_access.cpp)
-target_compile_options(instrumenting_memory_access PRIVATE ${SUPPORTED_CXX_WARNING_FLAGS})
+dyninst_add_executable(instrumenting_memory_access instrumenting_memory_access.cpp)
 target_link_libraries(instrumenting_memory_access Dyninst::dyninstAPI)
 
 install(TARGETS InterestingProgram RUNTIME DESTINATION ${PROJECT_BINARY_DIR})

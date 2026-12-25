@@ -1,7 +1,6 @@
 project(symbolicEvalInstructions)
 
-add_executable(sym_inst symbolic_instruction_evaluation.cpp)
-target_compile_options(sym_inst PRIVATE ${SUPPORTED_CXX_WARNING_FLAGS})
+dyninst_add_executable(sym_inst symbolic_instruction_evaluation.cpp)
 target_compile_options(sym_inst PRIVATE "-g")
 target_link_libraries(
   sym_inst

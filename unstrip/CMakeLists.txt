@@ -1,6 +1,6 @@
 project(unstrip LANGUAGES CXX)
 
-add_executable(
+dyninst_add_executable(
   unstrip
   unstrip.C
   util.C
@@ -10,5 +10,4 @@ add_executable(
   fingerprint.C
   callback.C
 )
-target_compile_options(unstrip PRIVATE ${SUPPORTED_CXX_WARNING_FLAGS})
 target_link_libraries(unstrip PRIVATE Dyninst::dyninstAPI)

@@ -22,12 +22,11 @@ set(
 )
 include(DyninstCMakeFormat)
 
-# The warning flags the compiler accepts, in SUPPORTED_CXX_WARNING_FLAGS,
-# which each target adds
+# The warning flags the compiler accepts, and dyninst_add_executable and
+# dyninst_add_library, which create a target that is compiled with them
 include(DyninstWarnings)
 
-add_executable(InterestingProgram common/mutatees/InterestingProgram.cpp)
-target_compile_options(InterestingProgram PRIVATE ${SUPPORTED_CXX_WARNING_FLAGS})
+dyninst_add_executable(InterestingProgram common/mutatees/InterestingProgram.cpp)
 
 add_subdirectory(CFGraph)
 add_subdirectory(codeCoverage)
