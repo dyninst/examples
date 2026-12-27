@@ -23,7 +23,9 @@ set(
 include(DyninstCMakeFormat)
 
 # The warning flags the compiler accepts, and dyninst_add_executable and
-# dyninst_add_library, which create a target that is compiled with them
+# dyninst_add_library, which create a target that is compiled with them.
+# The largest stack frame here is about 5 KiB.
+set(REQUESTED_MAX_FRAME_SIZE 8192)
 include(DyninstWarnings)
 
 dyninst_add_executable(InterestingProgram common/mutatees/InterestingProgram.cpp)
