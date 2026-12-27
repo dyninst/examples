@@ -39,7 +39,7 @@ int main(int argc, char** argv) {
 
   // create a new array type for 'field2'
   std::string iarr_name{"intArray"};
-  auto* intArray = st::typeArray::create(iarr_name, intType, 0, 9, obj);
+  auto* intArray = st::typeArray::create(iarr_name, intType, 0, 9);
 
   // container to hold names and types of the new structure type
   using field_t = std::pair<std::string, st::Type*>;
@@ -52,6 +52,6 @@ int main(int argc, char** argv) {
 
   // create the structure type
   std::string struct_name{"struct1"};
-  auto* struct1 = st::typeStruct::create(struct_name, fields, obj);
-  obj->addType(struct1);
+  auto* struct1 = st::typeStruct::create(struct_name, fields);
+  std::cout << "Created " << struct1->getName() << '\n';
 }
