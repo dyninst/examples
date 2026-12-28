@@ -8,6 +8,14 @@ find_package(
   COMPONENTS dyninstAPI dynC_API parseAPI symtabAPI patchAPI
 )
 
+# C++14 unless CMAKE_CXX_STANDARD says otherwise.  simple3rdPartyWalk uses
+# std::chrono_literals, so C++11 is not enough.
+if(NOT CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 14)
+endif()
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
 # cmake/common is a copy of Dyninst's, shared unchanged; see its README.md
 list(
   APPEND CMAKE_MODULE_PATH

@@ -12,6 +12,8 @@ NOTE: The last three parts of the `Dyninst_DIR` path *must* be the `lib/cmake/Dy
 
 The examples are compiled with Dyninst's warning flags. Add `-DDYNINST_WARNINGS_AS_ERRORS=ON` to make a warning an error, as CI does. A new example's targets are created with `dyninst_add_executable` and `dyninst_add_library` in place of `add_executable` and `add_library`, so that they get the flags too.
 
+The examples are compiled as C++14. Add `-DCMAKE_CXX_STANDARD=17` for a later standard.
+
 To build only specific examples, you can specify their names like so
 
     cmake --build <build_dir> --target codeCoverage
