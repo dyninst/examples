@@ -28,12 +28,12 @@ int main() {
   // The "unknown" instruction here starts with 0xd6 which is specified in the
   // Intel manual as an Illegal Instruction. We append four zero bytes to
   // simulate a 'long' NOP allowed by the Intel Dev Manual.
-  std::array<const unsigned char, 13> buffer = {
+  std::array<const unsigned char, 13> buffer = {{
       0x05, 0xef, 0xbe, 0xad, 0xde, // ADD eAX, 0xDEADBEEF
       0x50,                         // PUSH rAX
       0xd6, 0x00, 0x00, 0x00, 0x00, // Unknown instruction; length = 5 bytes
       0x74, 0x10                    // JZ +0x10(8)
-  };
+  }};
 
   std::cout << "Decoding buffer starting at address 0x" << std::hex
             << reinterpret_cast<std::uint64_t>(buffer.data()) << "\n\n";

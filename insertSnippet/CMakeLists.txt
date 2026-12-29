@@ -1,5 +1,4 @@
 project(insertSnippet LANGUAGES CXX)
 
-add_executable(noop_snippet noop_snippet.cpp)
-target_compile_options(noop_snippet PRIVATE ${EXAMPLES_WARNING_FLAGS})
+dyninst_add_executable(noop_snippet noop_snippet.cpp)
 target_link_libraries(noop_snippet PRIVATE Dyninst::dyninstAPI)

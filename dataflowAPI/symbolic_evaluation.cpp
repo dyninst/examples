@@ -11,11 +11,14 @@ public:
 
   ConstVisitor() : resolved(true), target(0) {}
 
+  // The visit overloads not defined here stay visible
+  using Dyninst::ASTVisitor::visit;
+
   // We reach a constant node and record its value
   Dyninst::AST::Ptr visit(df::ConstantAST* ast) override {
     target = ast->val().val;
     return Dyninst::AST::Ptr();
-  };
+  }
 
   // If the AST contains a variable
   // or an operation, then the control flow target cannot
@@ -23,7 +26,7 @@ public:
   Dyninst::AST::Ptr visit(df::VariableAST*) override {
     resolved = false;
     return Dyninst::AST::Ptr();
-  };
+  }
 
   Dyninst::AST::Ptr visit(df::RoseAST* ast) override {
     resolved = false;
@@ -34,7 +37,7 @@ public:
       ast->child(i)->accept(this);
     }
     return Dyninst::AST::Ptr();
-  };
+  }
 };
 
 Dyninst::Address ExpandSlice(Dyninst::GraphPtr slice, Dyninst::Assignment::Ptr pcAssign) {

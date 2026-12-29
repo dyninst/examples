@@ -105,26 +105,26 @@ int openFileForWrite(BPatch_process* app, BPatch_image* appImage, char* fileName
 BPatch_variableExpr* writeFileDescIntoMutatee(BPatch_process* app, BPatch_image* appImage,
                                               int fileDescriptor) {
   // (1) Allocate a variable in the mutatee of size (and type) int
-  BPatch_variableExpr* fdVar = app->malloc(*appImage->findType("int"));
-  if(fdVar == NULL)
+  BPatch_variableExpr* var = app->malloc(*appImage->findType("int"));
+  if(var == NULL)
     return NULL;
 
   // (2) Write the value into the variable
   // Like memcpy, writeValue takes a pointer
   // The third parameter is for functionality called "saveTheWorld",
   // which we don't worry about here (and so is false)
-  bool ret = fdVar->writeValue((void*)&fileDescriptor, sizeof(int), false);
+  bool ret = var->writeValue((void*)&fileDescriptor, sizeof(int), false);
   if(ret == false)
     return NULL;
 
-  return fdVar;
+  return var;
 }
 
 // We now have an open file descriptor in the mutatee. We want to
 // instrument write to intercept and copy the output. That happens
 // here.
 
-bool interceptAndCloneWrite(BPatch_process* app, BPatch_image* appImage, BPatch_variableExpr* fdVar) {
+bool interceptAndCloneWrite(BPatch_process* app, BPatch_image* appImage, BPatch_variableExpr* fd) {
   // (1) Locate the write call
   std::vector<BPatch_function*> writeFuncs;
 
@@ -135,14 +135,14 @@ bool interceptAndCloneWrite(BPatch_process* app, BPatch_image* appImage, BPatch_
   }
 
   // (2) Build the call to (our) write. Arguments are:
-  //   ours: fdVar (file descriptor)
+  //   ours: fd (file descriptor)
   //   parameter: buffer
   //   parameter: buffer size
 
   // Declare a vector to hold these.
   std::vector<BPatch_snippet*> writeArgs;
   // Push on the file descriptor
-  writeArgs.push_back(fdVar);
+  writeArgs.push_back(fd);
   // Well, we need the buffer... but that's a parameter to the
   // function we're implementing. That's not a problem - we can grab
   // it out with a BPatch_paramExpr.

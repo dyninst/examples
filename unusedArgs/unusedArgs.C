@@ -75,8 +75,8 @@ int main(int argc, char** argv) {
     Instruction curInsn = bb->getInsn(curAddr);
 
     // Construct a liveness query location for the function entry.
-    InsnLoc i(bb, curAddr, curInsn);
-    Location loc(f, i);
+    InsnLoc il(bb, curAddr, curInsn);
+    Location loc(f, il);
 
     // Get the formal parameters and count them.
     SymtabAPI ::Function* func_sym;

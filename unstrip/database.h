@@ -112,7 +112,7 @@ class Database {
     friend class Fingerprint;
     
     public:
-        Database() {};
+        Database() {}
 
         bool setup(SymtabAPI::Symtab * symtab, Mode mode, string relPath);
 

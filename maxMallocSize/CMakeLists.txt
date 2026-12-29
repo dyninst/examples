@@ -1,5 +1,4 @@
 project(maxMallocSize LANGUAGES CXX)
 
-add_executable(maxMalloc max.cpp)
-target_compile_options(maxMalloc PRIVATE ${EXAMPLES_WARNING_FLAGS})
+dyninst_add_executable(maxMalloc max.cpp)
 target_link_libraries(maxMalloc PRIVATE Dyninst::dyninstAPI)

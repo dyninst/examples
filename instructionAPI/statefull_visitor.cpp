@@ -65,13 +65,13 @@ void print(di::Instruction const& insn) {
 
 int main() {
   // clang-format off
-  std::array<const unsigned char, 15> buffer = {
+  std::array<const unsigned char, 15> buffer = {{
       0x05, 0xef, 0xbe, 0xad, 0xde,   // add eax, 0xDEADBEEF
       0x90,                           // 1-byte nop
       0x66, 0x0F, 0x1F, 0x84, 0x00,
       0x00, 0x00, 0x00, 0x00          // 9-byte nop (NOP DWORD ptr [rax + rax*1 + 0x00000000])
 
-  };
+  }};
   // clang-format on
 
   di::InstructionDecoder decoder(buffer.data(), buffer.size(), Dyninst::Architecture::Arch_x86_64);

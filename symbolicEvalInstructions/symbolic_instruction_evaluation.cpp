@@ -29,9 +29,9 @@ int main(int argc, char* argv[]) {
   BPatch_image* appImage = app->getImage();
 
   auto* function = [argv, &appImage]() {
-    BPatch_Vector<BPatch_function*> function;
-    appImage->findFunction(argv[2], function);
-    return function[0];
+    BPatch_Vector<BPatch_function*> funcs;
+    appImage->findFunction(argv[2], funcs);
+    return funcs[0];
   }();
 
   BPatch_flowGraph* cfg = function->getCFG();

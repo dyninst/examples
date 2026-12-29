@@ -1,6 +1,6 @@
 project(unstrip LANGUAGES CXX)
 
-add_executable(
+dyninst_add_executable(
   unstrip
   unstrip.C
   util.C
@@ -8,6 +8,6 @@ add_executable(
   semanticDescriptor.C
   database.C
   fingerprint.C
-  callback.C)
-target_compile_options(unstrip PRIVATE ${EXAMPLES_WARNING_FLAGS})
+  callback.C
+)
 target_link_libraries(unstrip PRIVATE Dyninst::dyninstAPI)

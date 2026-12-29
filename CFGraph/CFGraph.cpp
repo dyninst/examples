@@ -31,7 +31,7 @@ int main(int argc, char* argv[]) {
 
   // Remove compiler-generated and system functions
   {
-    auto ignore = [&all](dp::Function const* f) {
+    auto ignore = [](dp::Function const* f) {
       auto const& name = f->name();
       bool const starts_with_underscore = name[0] == '_';
       bool const ends_with_underscore = name[name.length() - 1] == '_';

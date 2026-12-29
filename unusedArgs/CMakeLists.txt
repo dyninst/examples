@@ -1,5 +1,4 @@
 project(unusedArgs LANGUAGES CXX)
 
-add_executable(unusedArgs unusedArgs.C)
-target_compile_options(unusedArgs PRIVATE ${EXAMPLES_WARNING_FLAGS})
+dyninst_add_executable(unusedArgs unusedArgs.C)
 target_link_libraries(unusedArgs PRIVATE Dyninst::dyninstAPI)

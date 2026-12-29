@@ -57,7 +57,6 @@ int main(int argc, char** argv) {
   InstructionDecoder decoder((const void *)nullptr, 1, sts->getArch());
   for(auto fit = all.begin(); fit != all.end(); ++fit) {
     Function* f = *fit;
-    int instr_count = 0;
     // if current function has zero basic blocks, d o n t output it
     if(f->blocks().empty())
       continue;
@@ -95,7 +94,6 @@ int main(int argc, char** argv) {
 
         // go to the address of the next instruction
         crtAddr += instr.size();
-        instr_count++;
       }
     }
   }

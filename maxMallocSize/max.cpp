@@ -59,7 +59,7 @@ int main(int argc, char* argv[]) {
   }
 
   /*  1b. Create process, get BPatch_image object                           */
-  BPatch_process* proc = bpatch.processCreate(argv[1], (const char**)(argv + 1));
+  BPatch_process* proc = bpatch.processCreate(argv[1], const_cast<const char**>(argv + 1));
   assert(proc);
   BPatch_image* image = proc->getImage();
 

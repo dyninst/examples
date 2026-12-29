@@ -26,15 +26,15 @@ class printer : public di::Visitor {
 public:
   void visit(di::BinaryFunction* b) override {
     std::cout << "  BinaryFunction '" << b->format(di::defaultStyle) << "'\n";
-  };
+  }
 
   void visit(di::Immediate* i) override {
     std::cout << "  Immediate '0x" << i->format(di::defaultStyle) << "'\n";
-  };
+  }
 
   void visit(di::Dereference* d) override {
     std::cout << "  Dereference '" << d->format(di::defaultStyle) << "'\n";
-  };
+  }
 
   void visit(di::RegisterAST* r) override {
     std::cout << "  Register '" << r->format(di::defaultStyle) << "'\n";
@@ -59,11 +59,11 @@ void print(di::Instruction const& insn) {
 }
 
 int main() {
-  std::array<const unsigned char, 8> buffer = {
+  std::array<const unsigned char, 8> buffer = {{
       0x05, 0xef, 0xbe, 0xad, 0xde, // add eax, 0xDEADBEEF
       0x50,                         // push rax
       0x74, 0x10                    // je  0x12
-  };
+  }};
 
   di::InstructionDecoder decoder(buffer.data(), buffer.size(), Dyninst::Architecture::Arch_x86_64);
 
